@@ -62,7 +62,7 @@ figcaption{border-top:1px solid var(--hair);margin-top:14px;padding-top:10px;fon
 
 /* home */
 .hero{position:relative}
-.hero h1{position:absolute;inset:20.6% 0 auto 0;font-size:11.8vw;line-height:1;letter-spacing:-.025em}
+.hero h1{position:absolute;inset:10.5% 0 auto 0;font-size:9.4vw;line-height:1;letter-spacing:-.025em}
 .hero h1 span{position:absolute;top:0}
 .hero h1 span:first-child{left:var(--gutter)}
 .hero h1 span:last-child{right:var(--gutter)}
@@ -76,14 +76,17 @@ figcaption{border-top:1px solid var(--hair);margin-top:14px;padding-top:10px;fon
 .define .pron{grid-column:5/8;color:var(--stone)}
 .define .mean{grid-column:8/11;font-size:19px;line-height:1.45}
 .define .branch{grid-column:11/13;justify-self:end;width:min(100%,210px)}
+/* three works, three proportions: full hero, low wide band, near-square */
 .state{align-items:stretch}
-.state figure{grid-column:1/8;margin-left:calc(var(--gutter)*-1)}
-.state img{height:100%;max-height:820px;aspect-ratio:1;object-fit:cover;object-position:50% 100%}
-.state .copy{grid-column:8/13;padding:var(--space) 0 var(--space) clamp(8px,2vw,40px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+.state figure{grid-column:1/9;margin-left:calc(var(--gutter)*-1)}
+.state img{height:100%;max-height:640px;object-fit:cover}
+.state .copy{grid-column:9/13;padding-block:clamp(28px,3vw,52px);padding-left:clamp(0px,1.4vw,28px);align-self:end}
+.state h2{font-size:clamp(32px,3.5vw,62px)}
 .pair{align-items:stretch}
-.pair .copy{grid-column:1/6;padding-block:var(--space);align-self:end}
-.pair figure{grid-column:6/13;margin-right:calc(var(--gutter)*-1)}
-.pair img{height:100%;max-height:820px;aspect-ratio:1;object-fit:cover}
+.pair .copy{grid-column:1/6;padding-block:clamp(40px,4.4vw,76px);align-self:end}
+.pair h2{font-size:clamp(38px,4.7vw,84px)}
+.pair figure{grid-column:7/13;margin-right:calc(var(--gutter)*-1)}
+.pair img{height:100%;object-fit:cover}
 
 /* works */
 .head .intro{grid-column:9/13;border-top:1px solid var(--hair);padding-top:14px}
@@ -221,23 +224,22 @@ form :is(input,select,textarea):focus-visible{outline:2px solid var(--deep);outl
 
 /* footer */
 .foot{padding-block:clamp(36px,3.6vw,60px) 22px;border-top:1px solid var(--hair);align-items:start;row-gap:clamp(36px,3.6vw,60px)}
-.logo{grid-column:1/6;display:flex;align-items:center;font:700 clamp(38px,3.4vw,58px)/.88 "Cormorant Unicase",var(--serif);letter-spacing:-.01em}
-.logo img{width:auto;height:3.7em;flex:none;margin-right:.02em}
-.logo span{padding-top:.25em}
+.logo{grid-column:1/5;font:700 clamp(30px,2.6vw,44px)/1 "Cormorant Unicase",var(--serif);letter-spacing:-.01em}
+.foot .where{grid-column:5/9}
+.foot .how{grid-column:9/13}
+.foot .how a{display:block;width:fit-content;padding:0 0 10px;overflow-wrap:anywhere;text-underline-offset:.35em;text-decoration-thickness:1px}
+.fine{grid-column:1/-1;padding-inline:0;font-size:15px;border-top:1px solid var(--hair);padding-top:14px;color:var(--stone)}
+.fine p{grid-column:1/5}
+.fine .docs{grid-column:5/9}
+.fine .docs~p{grid-column:9/13}
 .fine a{text-underline-offset:.35em;text-decoration-thickness:1px;padding:8px 0}
-.fine a+a{margin-left:20px}
-.foot .where{grid-column:6/9}
-.foot .how{grid-column:9/11}
-.foot .how a{display:block;padding:0 0 10px;overflow-wrap:anywhere;text-underline-offset:.35em;text-decoration-thickness:1px}
-.foot .branch{grid-column:11/13;justify-self:end;width:min(100%,170px)}
-.foot .fine{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;font-size:15px;border-top:1px solid var(--hair);padding-top:14px;color:var(--stone)}
+.fine a{margin-right:20px}
 
 @media(max-width:1100px){
   .maker figure{grid-row:1}.maker .copy{grid-row:1/3}
   .maker blockquote{grid-column:1/8;grid-row:2;margin-left:0;align-self:end}
   .steps ol{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:48px}
   .steps li:nth-child(3)::after{display:none}
-  .foot .where{grid-column:6/9}.foot .how{grid-column:9/13}.foot .branch{display:none}
 }
 @media(max-width:900px){
   .hero .say{position:static;padding-top:28px}
@@ -261,7 +263,7 @@ form :is(input,select,textarea):focus-visible{outline:2px solid var(--deep);outl
   .top li a{font-size:15px}
   .mark{font-size:27px;padding:2px 0 0}.mark img{height:40px}
   .ig{margin-left:auto}
-  .hero h1{position:static;font-size:19.5vw;line-height:.94;padding:24px var(--gutter) 0}
+  .hero h1{position:static;font-size:17vw;line-height:.94;padding:24px var(--gutter) 0}
   .hero h1 span{position:static;display:block}
   .hero .say{padding-top:22px}
   .hero .say .line,.hero .say .more{grid-column:1/-1}
@@ -273,7 +275,7 @@ form :is(input,select,textarea):focus-visible{outline:2px solid var(--deep);outl
   .define .branch{grid-column:10/13;width:100%}
   .state figure,.state .copy,.pair .copy,.pair figure,.head .side,.head .intro,.shots,.tell,.grain .a,.grain .copy,.idea .side,.idea figure,.talk .copy,.talk ul,.w1,.w2,.w3,.w4{grid-column:1/-1}
   .state figure{margin-right:calc(var(--gutter)*-1)}
-  .state .copy{padding:44px 0 52px}
+  .state .copy{padding:32px 0 40px}
   .pair .copy{padding:32px 0 56px}.pair figure{order:-1;margin-left:calc(var(--gutter)*-1)}
   .head .intro,.grain .copy,.talk ul,.idea figure,.tell{margin-top:28px}
   .tell{position:static}
@@ -290,7 +292,8 @@ form :is(input,select,textarea):focus-visible{outline:2px solid var(--deep);outl
   .steps .n{grid-row:1/3;margin:0}
   .steps h3{margin-bottom:6px}
   .foot{row-gap:22px}
-  .foot .logo,.foot .where,.foot .how{grid-column:1/-1}
+  .logo,.foot .where,.foot .how,.fine p,.fine .docs,.fine .docs~p{grid-column:1/-1}
+  .fine{row-gap:4px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
