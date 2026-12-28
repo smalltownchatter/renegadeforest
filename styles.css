@@ -144,19 +144,38 @@ body:has(dialog[open]){overflow:hidden}
 .facts div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--hair)}
 .facts dt{color:var(--stone)}
 
-/* about */
-.maker{padding-block:clamp(28px,3vw,52px) clamp(24px,2.4vw,40px);align-items:start;grid-template-rows:auto 1fr}
-.maker figure{grid-column:1/8;grid-row:1/3}
-.maker .copy{grid-column:8/13;padding-left:clamp(0px,2vw,40px)}
-.maker h1{font-size:clamp(43px,5.1vw,96px);letter-spacing:-.025em;margin:14px 0 .4em}
-.maker blockquote{grid-column:8/13;margin-left:clamp(0px,2vw,40px);border-top:1px solid var(--hair);margin-top:30px;padding-top:22px;font:400 clamp(32px,3.35vw,60px)/1.02 var(--serif);letter-spacing:-.02em;color:var(--moss)}
-.grain{border-top:1px solid var(--hair);align-items:start;padding-top:clamp(24px,2.4vw,40px)}
-.grain .a{grid-column:1/7}
-.grain .copy{grid-column:8/13}
-.grain .copy figure{margin-top:36px}
-.close{align-items:end}
-.close h2{grid-column:1/8}
-.close .copy{grid-column:8/13}
+/* about: one story, artist to philosophy to process to material to next step */
+.artist,.process,.material,.creed,.spirit{--rose:#84566A}
+.creed,.spirit{--rose:#D6B0BA}
+:is(.artist,.process,.material) .tag{color:var(--rose)}
+.artist{padding-block:clamp(28px,3vw,52px) clamp(44px,4.6vw,76px);align-items:center}
+.artist figure{grid-column:1/7}
+.artist .copy{grid-column:8/13}
+.artist h1{font-size:clamp(38px,4.6vw,84px);letter-spacing:-.02em;line-height:1.03;margin-bottom:.5em}
+.creed{padding-block:clamp(52px,6vw,100px);text-align:center;row-gap:18px}
+.creed>*{grid-column:1/-1}
+.creed h2{font-size:clamp(34px,5vw,86px)}
+.creed p{color:var(--rose);text-wrap:balance}
+.process{padding-block:clamp(44px,5vw,84px);align-items:center}
+.process figure{grid-column:1/7}
+.process .copy{grid-column:8/13}
+:is(.process,.material,.spirit) h2{font-size:clamp(32px,3.5vw,60px)}
+.process h2,.material h2{margin-bottom:.7em}
+.material{padding-block:clamp(44px,5vw,84px) clamp(52px,5.4vw,90px);align-items:center;position:relative}
+.material::before{content:"";position:absolute;inset:0 var(--gutter) auto;border-top:1px solid var(--hair)}
+.material .copy{grid-column:1/6}
+.material .main{grid-column:6/13;padding-left:clamp(0px,2vw,40px)}
+.say-it{border-top:1px solid var(--rose);padding-top:18px;margin-top:28px!important;font:400 clamp(22px,1.9vw,32px)/1.28 var(--serif);color:var(--rose);text-wrap:balance}
+.details{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);margin-top:clamp(40px,4vw,68px)}
+.details figcaption b{display:block;font:400 22px/1.2 var(--serif);color:var(--ink);margin-bottom:4px}
+.spirit{padding-block:clamp(52px,5.4vw,92px);align-items:start}
+.spirit h2{grid-column:1/7}
+.spirit .copy{grid-column:7/13}
+.next{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px!important}
+.btn{display:block;padding:15px 26px;border:1px solid var(--cream);background:var(--cream);color:var(--deep);text-align:center;text-decoration:none;font-weight:500;line-height:1.3;transition:background .35s,color .35s}
+.btn.line{background:none;color:var(--cream)}
+.btn:hover{background:none;color:var(--cream)}
+.btn.line:hover{background:var(--cream);color:var(--deep)}
 
 /* commissions */
 .idea{padding-block:clamp(28px,3vw,52px) var(--space);align-items:stretch}
@@ -237,8 +256,7 @@ form :is(input,select,textarea):focus-visible{outline:2px solid var(--deep);outl
 .fine a{margin-right:20px}
 
 @media(max-width:1100px){
-  .maker figure{grid-row:1}.maker .copy{grid-row:1/3}
-  .maker blockquote{grid-column:1/8;grid-row:2;margin-left:0;align-self:end}
+  .artist .copy,.process .copy{grid-column:7/13;padding-left:20px}
   .steps ol{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:48px}
   .steps li:nth-child(3)::after{display:none}
 }
@@ -250,9 +268,7 @@ form :is(input,select,textarea):focus-visible{outline:2px solid var(--deep);outl
   .head .side{grid-column:1/8}.head .intro{grid-column:8/13}
   .tell{grid-column:8/13}
   .legal h2,.legal p{grid-column:1/-1}.legal h2{margin-bottom:8px}
-  .maker figure,.maker .copy,.close h2,.close .copy,.reach,form{grid-column:1/-1}
-  .maker .copy,.close .copy{margin-top:32px;padding-left:0}
-  .maker figure,.maker .copy,.maker blockquote{grid-row:auto;grid-column:1/-1}
+  .reach,form{grid-column:1/-1}
   form{margin-top:48px}
 }
 @media(max-width:700px){
@@ -274,11 +290,11 @@ form :is(input,select,textarea):focus-visible{outline:2px solid var(--deep);outl
   .define dt{margin-bottom:2px}
   .define .mean{margin-top:6px;font-size:18px}
   .define .branch{grid-column:10/13;width:100%}
-  .state figure,.state .copy,.pair .copy,.pair figure,.head .side,.head .intro,.shots,.tell,.grain .a,.grain .copy,.idea .side,.idea figure,.talk .copy,.talk ul,.w1,.w2,.w3,.w4{grid-column:1/-1}
+  .state figure,.state .copy,.pair .copy,.pair figure,.head .side,.head .intro,.shots,.tell,.idea .side,.idea figure,.talk .copy,.talk ul,.w1,.w2,.w3,.w4{grid-column:1/-1}
   .state figure{margin-right:calc(var(--gutter)*-1)}
   .state .copy{padding:32px 0 40px}
   .pair .copy{padding:32px 0 56px}.pair figure{order:-1;margin-left:calc(var(--gutter)*-1)}
-  .head .intro,.grain .copy,.talk ul,.idea figure,.tell{margin-top:28px}
+  .head .intro,.talk ul,.idea figure,.tell{margin-top:28px}
   .tell{position:static}
   .idea .side{gap:20px}
   .filters{display:grid;grid-template-columns:auto auto;justify-content:space-between;column-gap:14px;border:0}
@@ -287,6 +303,12 @@ form :is(input,select,textarea):focus-visible{outline:2px solid var(--deep);outl
   .feature a{display:block}
   .feature .cap{margin-top:16px}
   .feature .cap h3{margin:14px 0 8px}
+  :is(.artist,.process,.material) :is(figure,.copy),.material .main,.spirit h2,.spirit .copy{grid-column:1/-1;padding-left:0}
+  .artist .copy,.process .copy,.material .main,.spirit .copy{margin-top:28px}
+  .details{grid-template-columns:minmax(0,1fr);row-gap:16px;margin-top:32px}
+  .details figure{display:grid;grid-template-columns:2fr 3fr;column-gap:18px;align-items:stretch}
+  .details figcaption{margin:0}
+  .next{flex-direction:column}
   .steps ol{grid-template-columns:minmax(0,1fr);row-gap:0}
   .steps li{display:grid;grid-template-columns:64px minmax(0,1fr);border-color:var(--hair);padding:20px 0}
   .steps li::after{display:none}
