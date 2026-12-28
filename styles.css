@@ -148,8 +148,8 @@ body:has(dialog[open]){overflow:hidden}
 .maker{padding-block:clamp(28px,3vw,52px) clamp(24px,2.4vw,40px);align-items:start;grid-template-rows:auto 1fr}
 .maker figure{grid-column:1/8;grid-row:1/3}
 .maker .copy{grid-column:8/13;padding-left:clamp(0px,2vw,40px)}
-.maker h1{font-size:clamp(50px,6vw,112px);letter-spacing:-.025em;margin:14px 0 .4em}
-.maker blockquote{grid-column:8/13;margin-left:clamp(0px,2vw,40px);border-top:1px solid var(--hair);margin-top:30px;padding-top:22px;font:400 clamp(38px,4vw,72px)/1.02 var(--serif);letter-spacing:-.02em;color:var(--moss)}
+.maker h1{font-size:clamp(43px,5.1vw,96px);letter-spacing:-.025em;margin:14px 0 .4em}
+.maker blockquote{grid-column:8/13;margin-left:clamp(0px,2vw,40px);border-top:1px solid var(--hair);margin-top:30px;padding-top:22px;font:400 clamp(32px,3.35vw,60px)/1.02 var(--serif);letter-spacing:-.02em;color:var(--moss)}
 .grain{border-top:1px solid var(--hair);align-items:start;padding-top:clamp(24px,2.4vw,40px)}
 .grain .a{grid-column:1/7}
 .grain .copy{grid-column:8/13}
