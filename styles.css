@@ -64,8 +64,9 @@ figcaption{border-top:1px solid var(--hair);margin-top:14px;padding-top:10px;fon
 .hero{position:relative}
 .hero h1{position:absolute;inset:10.5% 0 auto 0;font-size:9.4vw;line-height:1;letter-spacing:-.025em}
 .hero h1 span{position:absolute;top:0}
-.hero h1 span:first-child{left:var(--gutter)}
-.hero h1 span:last-child{right:var(--gutter)}
+/* the two words close in on the stem of the box, about a word space apart */
+.hero h1 span:first-child{right:calc(40.9% + 1.3vw)}
+.hero h1 span:last-child{left:calc(59.1% + 1.3vw)}
 .hero .say{position:absolute;inset:auto 0 7% 0;align-items:end}
 .hero .say .line{grid-column:1/6;font:400 clamp(32px,3.9vw,76px)/1.04 var(--serif);letter-spacing:-.015em;text-wrap:balance}
 .hero .say .more{grid-column:10/13}
