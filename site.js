@@ -38,31 +38,37 @@
   const pieces = form ? JSON.parse($('#pieces').textContent) : {};
   function prefill(id) {
     if (!form) return;
-    const type = $('#type'), msg = $('#message');
-    if (id === 'commission') { type.value = 'Commission enquiry'; return; }
+    const msg = $('#message');
     const p = pieces[id];
-    if (!p) return;
-    type.value = p.collected ? 'Commission enquiry' : 'Available artwork';
-    if (!msg.value || msg.dataset.auto === msg.value) {
-      msg.value = p.collected ? `I'm interested in a piece similar to ${p.title}.` : `I'm interested in ${p.title}.`;
-      msg.dataset.auto = msg.value;
-    }
+    const text = id === 'commission' ? "I'd like to ask about a commission."
+      : p ? (p.collected ? `I'm interested in a piece similar to ${p.title}.` : `I'm interested in ${p.title}.`) : '';
+    if (text && (!msg.value || msg.dataset.auto === msg.value)) { msg.value = text; msg.dataset.auto = text; }
   }
   if (form) {
-    const fields = $$('input,select,textarea', form);
+    form.noValidate = true;
+    const fields = $$('[required]', form);
     const check = f => { const ok = f.checkValidity(); f.setAttribute('aria-invalid', !ok); return ok; };
     fields.forEach(f => f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') check(f); }));
-    form.addEventListener('submit', e => {
+    // Netlify Forms receives the enquiry. If it can't be reached, the visitor keeps their message and is told so.
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       const bad = fields.filter(f => !check(f));
       if (bad.length) { bad[0].focus(); return; }
-      const v = id => $('#' + id).value.trim();
-      const subject = `${v('type')} from ${v('name')}`;
-      const body = `${v('message')}\n\n${v('name')}\n${v('email')}`;
-      $('#draft').textContent = `To: ${EMAIL}\nSubject: ${subject}\n\n${body}`;
-      $('#after').hidden = false;
-      $('#after').focus();
-      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const button = $('.send', form);
+      button.disabled = true;
+      $('#sent').hidden = $('#after').hidden = true;
+      const data = new FormData(form);
+      let ok = false;
+      try {
+        const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() });
+        ok = res.ok;
+      } catch { ok = false; }
+      button.disabled = false;
+      if (ok) form.reset();
+      else $('#draft').textContent = `To: ${EMAIL}\nSubject: Website enquiry\n\n${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`;
+      const note = $(ok ? '#sent' : '#after');
+      note.hidden = false;
+      note.focus();
     });
     $('#copy').addEventListener('click', async e => {
       const b = e.currentTarget;

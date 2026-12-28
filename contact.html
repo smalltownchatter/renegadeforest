@@ -9,12 +9,13 @@
 <meta property="og:description" content="Contact Renegade Forest in Toledo, Ontario about a commission, an available artwork or a private viewing.">
 <meta property="og:image" content="https://smalltownchatter.github.io/renegadeforest/img/hero-cedar-1400.webp">
 <link rel="preload" href="fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-<a class="mark" href="index.html">Renegade Forest</a>
+<a class="mark" href="index.html"><img src="assets/feather.webp" width="328" height="785" alt=""><span>Renegade Forest</span></a>
 <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="works.html">Works</a></li><li><a href="about.html">About</a></li><li><a href="commissions.html">Commissions</a></li><li><a href="contact.html" aria-current=page>Contact</a></li></ul></nav>
 <a class="ig" href="https://www.instagram.com/renegade_forest" target="_blank" rel="noopener" aria-label="Renegade Forest on Instagram"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a>
 </header>
@@ -26,19 +27,22 @@
 <div><dt class="tag">Email</dt><dd><a href="mailto:t_kauffeldt@yahoo.ca">t_kauffeldt@yahoo.ca</a></dd></div>
 <div><dt class="tag">Instagram</dt><dd><a href="https://www.instagram.com/renegade_forest" target="_blank" rel="noopener">@renegade_forest</a></dd></div>
 <div><dt class="tag">Studio</dt><dd>Toledo, Ontario</dd></div>
-<div><dt class="tag">Gallery</dt><dd>The Carleton Place Gallery<br>210 Bridge Street<br>Carleton Place, Ontario</dd></div>
+<div><dt class="tag">Gallery</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Carleton+Place+Gallery%2C+210+Bridge+Street%2C+Carleton+Place%2C+Ontario" target="_blank" rel="noopener">The Carleton Place Gallery<br>210 Bridge Street<br>Carleton Place, Ontario</a><span class="hint">Opens in Google Maps</span></dd></div>
 </dl>
 <figure><img src="img/handles-1-810.webp" srcset="img/handles-1-810.webp 810w" sizes="(max-width:900px) 92vw, 38vw" width="810" height="710" alt="Black Walnut Bowl with Handles: a deep walnut bowl with two arched handles in mottled gold and green" loading="lazy"><figcaption>No. 05, Black Walnut Bowl with Handles</figcaption></figure>
 </div>
-<form id="enquiry" novalidate>
+<form id="enquiry" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="company">
+<input type="hidden" name="form-name" value="enquiry">
+<input type="hidden" name="subject" value="New enquiry from the Renegade Forest website">
+<p hidden><label>Leave this empty <input name="company" id="company" tabindex="-1" autocomplete="off"></label></p>
 <div><p class="tag">Enquiries</p><h2 class="mid">Send an enquiry</h2><p>This form is for enquiries only. It does not take or process payments.</p></div>
 <div><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err"><p class="err" id="name-err">Please enter your name.</p></div>
 <div><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err"><p class="err" id="email-err">Please enter a valid email address.</p></div>
-<div><label for="type">Enquiry type</label><select id="type" name="type"><option>Commission enquiry</option><option>Available artwork</option><option>Private viewing</option><option>General question</option></select><p class="err" id="type-err">Please choose an enquiry type.</p></div>
 <div><label for="message">Message</label><textarea id="message" name="message" rows="7" required aria-describedby="message-err"></textarea><p class="err" id="message-err">Please write a short message.</p></div>
-<div><button class="send" type="submit">Prepare my email</button><p class="note">This opens your own email app with the message written, ready for you to send.</p></div>
+<div><button class="send" type="submit">Submit</button><p class="note">See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms and Conditions</a>.</p></div>
+<div id="sent" class="after" tabindex="-1" hidden><p class="lead">Thank you. Your enquiry has been sent.</p></div>
 <div id="after" class="after" tabindex="-1" hidden>
-<p>Your email app should now be open. Your enquiry is sent once you press send there. If nothing opened, copy this message and email it to t_kauffeldt@yahoo.ca.</p>
+<p>Your enquiry could not be sent from this page. Please copy it below and email it to <a href="mailto:t_kauffeldt@yahoo.ca">t_kauffeldt@yahoo.ca</a>.</p>
 <pre id="draft"></pre>
 <button type="button" id="copy" class="link">Copy the message</button>
 </div>
@@ -47,11 +51,11 @@
 </section>
 </main>
 <footer class="foot g">
-<p class="name">Renegade Forest</p>
+<p class="logo"><img src="assets/feather.webp" width="328" height="785" alt=""><span>Renegade<br>Forest</span></p>
 <p class="where">Studio in Toledo, Ontario<br>Selected works at The Carleton Place Gallery</p>
 <div class="how"><a href="mailto:t_kauffeldt@yahoo.ca">t_kauffeldt@yahoo.ca</a><a href="https://www.instagram.com/renegade_forest" target="_blank" rel="noopener">@renegade_forest</a></div>
 <img class="branch" src="assets/botanical-branch.svg" width="430" height="250" alt="" aria-hidden="true">
-<div class="fine"><p>© 2026 Renegade Forest</p><p>Website made with care by Small Town Chatter.</p></div>
+<div class="fine"><p>© 2026 Renegade Forest</p><p><a href="terms.html">Terms and Conditions</a> <a href="privacy.html">Privacy Policy</a></p><p>Website made with care by Small Town Chatter.</p></div>
 </footer>
 <script src="site.js"></script>
 </body>
