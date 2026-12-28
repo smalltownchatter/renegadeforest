@@ -5,16 +5,12 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const hash = () => location.hash.slice(1);
 
-  // Works filters. The layout rhythm is re-dealt to whatever is showing.
-  const works = $$('.work');
-  const count = $('#count');
-  const layOut = () => works.filter(w => !w.hidden).forEach((w, i) => { w.dataset.slot = i % 5; });
-  $$('.filters button').forEach(b => b.addEventListener('click', () => {
-    const f = b.dataset.filter;
-    $$('.filters button').forEach(o => o.setAttribute('aria-pressed', o === b));
-    works.forEach(w => { w.hidden = f !== 'all' && w.dataset.status !== f; });
-    layOut();
-    count.textContent = `${works.filter(w => !w.hidden).length} works shown`;
+  // Works filters: one choice at a time, each showing a whole group of works.
+  const groups = $$('.group');
+  $$('.filters input').forEach(r => r.addEventListener('change', () => {
+    groups.forEach(g => { g.hidden = r.value !== 'all' && g.dataset.group !== r.value; });
+    const n = $$('.group:not([hidden]) .work').length;
+    $('#count').textContent = `${n} works shown`;
   }));
 
   // Artwork views open from the address (#fire-bowl), so each piece has its own link.
@@ -29,7 +25,7 @@
   };
   $$('.work a').forEach(a => a.addEventListener('click', () => { opener = a; }));
   views.forEach(d => {
-    $('.close', d).addEventListener('click', () => d.close());
+    $('.close-view', d).addEventListener('click', () => d.close());
     d.addEventListener('close', () => {
       if ('view-' + hash() === d.id) history.replaceState(null, '', '#works');
       const back = opener || $(`.work a[href="#${d.id.slice(5)}"]`);
